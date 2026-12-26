@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: int_payments_by_order
+    description: "Paiements consolidés, une ligne par commande."
+    columns:
+      - name: order_id
+        data_tests: [not_null, unique]
+  - name: int_reviews_by_order
+    description: "Dernier avis de chaque commande."
+    columns:
+      - name: order_id
+        data_tests: [not_null, unique]
