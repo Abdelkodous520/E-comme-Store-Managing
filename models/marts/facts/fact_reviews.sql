@@ -27,7 +27,7 @@ WITH avis AS (
 
 SELECT
     review_row_key,
-    order_id,
+    a.order_id,
     review_id,
     o.customer_id,
     dc.customer_key,
