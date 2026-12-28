@@ -19,3 +19,5 @@ logs/
 # Fichiers locaux
 .env
 .DS_Store
+
+!seeds/*.csv

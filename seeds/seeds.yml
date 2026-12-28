@@ -1,0 +1,14 @@
+version: 2
+
+seeds:
+  - name: etat_region
+    description: >
+      Correspondance entre les 27 unités fédératives et les 5 grandes régions du Brésil.
+      Source : IBGE, https://www.ibge.gov.br/apps/quadrogeografico/pdf/qg_2025_010_GrandReg.pdf
+      Récupération : 28/12/2026. Transformation : saisie au format état, région.
+      Licence : à vérifier sur le site de l'IBGE.
+    columns:
+      - name: state
+        data_tests: [not_null, unique]
+      - name: region
+        data_tests: [not_null]
