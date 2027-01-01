@@ -1,23 +1,154 @@
-
 version: 2
 
 models:
   - name: stg_customers
     description: "Données clients préparées pour l'analyse."
-
     columns:
       - name: customer_id
-        description: "Identifiant du client dans une commande."
-        data_tests:
-          - not_null
-          - unique
-
+        description: "Identifiant du client associé à une commande."
+        data_tests: [not_null, unique]
       - name: customer_unique_id
-        description: "Identifiant unique du client."
-        data_tests:
-          - not_null
-
+        description: "Identifiant stable de la personne entre ses commandes."
+        data_tests: [not_null]
+      - name: customer_zip_code_prefix
+        description: "Préfixe du code postal du client."
+      - name: customer_city
+        description: "Ville du client."
       - name: customer_state
-        description: "État brésilien du client."
-        data_tests:
-          - not_null
+        description: "État fédéré brésilien du client."
+        data_tests: [not_null]
+
+  - name: stg_category_translation
+    description: "Correspondance entre les catégories de produits originales et leur traduction anglaise."
+    columns:
+      - name: product_category_name
+        description: "Nom original de la catégorie de produit."
+      - name: product_category_name_english
+        description: "Nom anglais de la catégorie de produit."
+
+  - name: stg_geolocation
+    description: "Coordonnées géographiques associées aux préfixes de codes postaux."
+    columns:
+      - name: geolocation_zip_code_prefix
+        description: "Préfixe du code postal de la localisation."
+      - name: geolocation_lat
+        description: "Latitude de la localisation."
+      - name: geolocation_lng
+        description: "Longitude de la localisation."
+      - name: geolocation_city
+        description: "Ville de la localisation."
+      - name: geolocation_state
+        description: "État fédéré brésilien de la localisation."
+
+  - name: stg_orders
+    description: "Commandes préparées avec leurs statuts et dates de suivi."
+    columns:
+      - name: order_id
+        description: "Identifiant de la commande."
+        data_tests: [not_null, unique]
+      - name: customer_id
+        description: "Identifiant du client ayant passé la commande."
+        data_tests: [not_null]
+      - name: order_status
+        description: "Statut de la commande."
+      - name: order_purchase_timestamp
+        description: "Date et heure d'achat de la commande."
+      - name: order_approved_at
+        description: "Date et heure d'approbation du paiement, si disponible."
+      - name: order_delivered_carrier_date
+        description: "Date et heure de remise de la commande au transporteur, si disponible."
+      - name: order_delivered_customer_date
+        description: "Date et heure de livraison au client, si disponible."
+      - name: order_estimated_delivery_date
+        description: "Date de livraison estimée communiquée au client."
+
+  - name: stg_order_items
+    description: "Lignes d'articles commandés avec les informations de prix et d'expédition."
+    columns:
+      - name: order_id
+        description: "Identifiant de la commande contenant l'article."
+        data_tests: [not_null]
+      - name: order_item_id
+        description: "Numéro de ligne de l'article dans la commande."
+        data_tests: [not_null]
+      - name: product_id
+        description: "Identifiant du produit commandé."
+      - name: seller_id
+        description: "Identifiant du vendeur de l'article."
+      - name: shipping_limit_date
+        description: "Date limite d'expédition de l'article."
+      - name: price
+        description: "Prix de l'article."
+      - name: freight_value
+        description: "Frais de transport de l'article."
+
+  - name: stg_order_payments
+    description: "Séquences de paiement associées aux commandes."
+    columns:
+      - name: order_id
+        description: "Identifiant de la commande concernée par le paiement."
+        data_tests: [not_null]
+      - name: payment_sequential
+        description: "Numéro de séquence du paiement dans la commande."
+        data_tests: [not_null]
+      - name: payment_type
+        description: "Moyen ou type de paiement utilisé."
+      - name: payment_installments
+        description: "Nombre de mensualités du paiement."
+      - name: payment_value
+        description: "Montant du paiement."
+
+  - name: stg_order_reviews
+    description: "Avis clients associés aux commandes, avec leurs commentaires et dates."
+    columns:
+      - name: review_id
+        description: "Identifiant source de l'avis; il peut être répété."
+      - name: order_id
+        description: "Identifiant de la commande évaluée."
+        data_tests: [not_null]
+      - name: review_score
+        description: "Note attribuée par le client, de 1 à 5."
+      - name: review_comment_title
+        description: "Titre du commentaire, si renseigné."
+      - name: review_comment_message
+        description: "Texte du commentaire, si renseigné."
+      - name: review_creation_date
+        description: "Date de création de l'avis."
+      - name: review_answer_timestamp
+        description: "Date et heure de réponse à l'avis, si disponible."
+
+  - name: stg_products
+    description: "Produits préparés avec leur catégorie et leurs caractéristiques physiques."
+    columns:
+      - name: product_id
+        description: "Identifiant du produit."
+        data_tests: [not_null, unique]
+      - name: product_category_name
+        description: "Nom original de la catégorie du produit."
+      - name: product_name_lenght
+        description: "Longueur du nom du produit telle que fournie dans la source."
+      - name: product_description_lenght
+        description: "Longueur de la description telle que fournie dans la source."
+      - name: product_photos_qty
+        description: "Nombre de photos du produit."
+      - name: product_weight_g
+        description: "Poids du produit en grammes."
+      - name: product_length_cm
+        description: "Longueur du produit en centimètres."
+      - name: product_height_cm
+        description: "Hauteur du produit en centimètres."
+      - name: product_width_cm
+        description: "Largeur du produit en centimètres."
+
+  - name: stg_sellers
+    description: "Vendeurs préparés avec leurs informations de localisation."
+    columns:
+      - name: seller_id
+        description: "Identifiant du vendeur."
+        data_tests: [not_null, unique]
+      - name: seller_zip_code_prefix
+        description: "Préfixe du code postal du vendeur."
+      - name: seller_city
+        description: "Ville du vendeur."
+      - name: seller_state
+        description: "État fédéré brésilien du vendeur."
