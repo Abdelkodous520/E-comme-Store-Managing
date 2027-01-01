@@ -117,5 +117,5 @@ L'assistant Claude (Anthropic) a été utilisé pour le diagnostic du dépôt, l
 
 | Membre | Contribution |
 |---|---|
-| Ettaifi Abdelkodous | À compléter |
-| Maouloua Abderrazak | À compléter |
+| Ettaifi Abdelkodous | Réalisation du schéma dimensionnel et création du tableau de bord |
+| Maouloua Abderrazak | Proposition des KPI et de la base dimensionnelle |
